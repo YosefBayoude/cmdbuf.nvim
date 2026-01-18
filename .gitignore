@@ -1,0 +1,5 @@
+# Generated help tags
+doc/tags
+
+# Profile data
+*.json
