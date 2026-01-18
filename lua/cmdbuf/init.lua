@@ -50,14 +50,21 @@ function M.tab_open(opts)
   require("cmdbuf.command").open(opts)
 end
 
+--- Open a command buffer in a floating window.
+--- @param config table|nil: config table with keys: width, height, row, col, relative
+--- @param opts CmdbufOpenOption?: |CmdbufOpenOption|
+function M.float_open(config, opts)
+  opts = opts or {}
+  opts.open_window = opts.open_window or require("cmdbuf.layout").float_layout(config)
+  require("cmdbuf.command").open(opts)
+end
+
 --- @class CmdbufExecuteOption
 --- @field quit boolean? whether quit the window after execution.
 
 --- Execute the current line command.
 --- @param opts CmdbufExecuteOption?: |CmdbufExecuteOption|
-function M.execute(opts)
-  require("cmdbuf.command").execute(opts)
-end
+function M.execute(opts) require("cmdbuf.command").execute(opts) end
 
 --- @class CmdbufGetContextOption
 --- @field bufnr integer? default: current buffer number
@@ -68,21 +75,15 @@ end
 --- Returns cmdbuf buffer context.
 --- @param opts CmdbufGetContextOption?: |CmdbufGetContextOption|
 --- @return CmdbufContext # |CmdbufContext|
-function M.get_context(opts)
-  return require("cmdbuf.command").get_context(opts)
-end
+function M.get_context(opts) return require("cmdbuf.command").get_context(opts) end
 
 --- Returns keymap expression to start command-line mode.
 --- This can be used like |cmdline-window|'s CTRL-C.
 --- @return string
-function M.cmdline_expr()
-  return require("cmdbuf.command").cmdline_expr()
-end
+function M.cmdline_expr() return require("cmdbuf.command").cmdline_expr() end
 
 --- Delete current line (or given range) from command history
 --- @param range integer[]?: 1-based range {start number, end number}
-function M.delete(range)
-  require("cmdbuf.command").delete(range)
-end
+function M.delete(range) require("cmdbuf.command").delete(range) end
 
 return M

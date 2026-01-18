@@ -33,6 +33,8 @@ function Window.open(buffer, created, open_window, reusable_window_ids, line, co
     local cmdline = buffer:cmdline(row)
     cursorlib.set_column(column - cmdline.column - 1)
   end
+
+  vim.cmd.startinsert()
 end
 
 function Window.current()
